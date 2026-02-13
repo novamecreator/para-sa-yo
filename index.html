@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(140deg, #ff758c, #ff7eb3);
+            overflow: hidden;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float 7s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) scale(.6);
+            }
+
+            to {
+                transform: translateY(-10vh) scale(1.2);
+            }
+        }
+
+        /* Card */
+        .card {
+            width: 90%;
+            max-width: 380px;
+            padding: 35px 25px;
+            border-radius: 22px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(18px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: fade .8s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 120px;
+        }
+
+        button {
+            width: 120px;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .yes {
+            background: white;
+            color: #ff4d79;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes:active {
+            transform: scale(.96);
+        }
+
+        .no {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.35);
+            color: white;
+            left: 140px;
+        }
+
+        /* Letter Styling */
+        .letter {
+            animation: fade .6s ease;
+        }
+
+        .letter img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="card">
+        <h1>Will you be my Valentine? ❤️</h1>
+
+        <div class="buttons">
+            <button class="yes" onclick="yesClick()">Yes 💖</button>
+            <button class="no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        /* Floating hearts */
+        for (let i = 0; i < 18; i++) {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "❤";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (14 + Math.random() * 18) + "px";
+            h.style.animationDuration = (5 + Math.random() * 4) + "s";
+            document.body.appendChild(h);
+        }
+
+        /* Moving NO button */
+        const btn = document.getElementById("noBtn");
+
+        function moveBtn() {
+            const x = Math.random() * 150;
+            const y = Math.random() * 70;
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        btn.addEventListener("touchstart", moveBtn);
+        btn.addEventListener("mouseover", moveBtn);
+
+        /* YES click transforms into letter */
+        function yesClick() {
+            const card = document.getElementById("card");
+
+            card.innerHTML = `
+        <div class="letter">
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Love GIF">
+            <h1>My Love ❤️</h1>
+            <p>
+                From the day you came into my life,
+                You filled my world with light.
+                You turned my dark and lonely days
+                Into something warm and bright.
+
+Joy, your smile shines like the sun,
+Your laugh is soft and sweet.
+My love, whenever I am weak,
+You make my life complete.
+
+For eight long years you stayed with me,
+Through simple days and tough.
+You always cared and looked after me,
+When life was getting rough.
+
+Joy, you wipe away my tears,
+You calm my every fear.
+My love, your arms are where I rest,
+The safest place right here.
+
+Thank you for saying yes to me,
+For loving me this way.
+I promise I will cherish you,
+Forever and always.
+            </p>
+        </div>
+    `;
+        }
+    </script>
+
+</body>
+
+</html>
